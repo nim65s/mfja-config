@@ -93,6 +93,15 @@
     ];
   };
 
+  security.polkit.extraConfig = ''
+    polkit.addRule(function(action, subject) {
+      if (action.lookup("verb") == "start" &&
+          action.lookup("unit") == "nixos-upgrade.service") {
+        return polkit.Result.YES;
+      }
+    });
+  '';
+
   system.autoUpgrade = {
     enable = true;
     flake = "github:nim65s/mfja-config";
