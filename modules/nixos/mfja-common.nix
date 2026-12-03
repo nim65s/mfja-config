@@ -55,6 +55,10 @@
     pkgs.vim
   ];
 
+  programs = {
+    nix-ld.enable = true;
+  };
+
   services = {
     displayManager = {
       autoLogin = {
